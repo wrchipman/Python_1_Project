@@ -18,11 +18,17 @@ elif priority == 3:
 else:
     priority_status = "Invalid"
 
-
-print("-"*40)
-print(f"Task: {task_name}")
-print(f"Priority: {priority}")
-print(f"Priority: {priority_status}")
-print(f"Estimated time (minutes): {estimated_time} minutes")
-print(f"Estimated time (hours): {round(estimated_hours, 1)} hours")
-print("-"*40)   
+if task_name == "":
+    print("Warning: No task name provided")
+else:    
+    if priority == 1:
+        print("***** HIGH PRIORITY -- Act Immediately! *****")
+    if estimated_time > 120:
+        print("Note: This is a long task — consider breaking it into smaller steps")
+    print("-"*40)
+    print(f"Task: {task_name}")
+    print(f"Priority: {priority}")
+    print(f"Priority: {priority_status}")
+    print(f"Estimated time (minutes): {estimated_time} minutes")
+    print(f"Estimated time (hours): {round(estimated_hours, 1)} hours")
+    print("-"*40)   
