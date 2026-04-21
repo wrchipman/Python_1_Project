@@ -3,10 +3,10 @@ valid_task = True
 status = "Pending"
 
 task_name = input("What is the name of the task? ")
-if task_name == "":
+if not task_name:
     print("Warning: No task name provided")
     valid_task = False
-
+    
 priority = int(input("What is the priority of {task_name}? (1, 2, or 3) "))
 if priority < 1 or priority > 3:
     print("Warning: Invalid priority")
