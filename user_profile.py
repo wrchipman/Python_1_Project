@@ -1,9 +1,16 @@
 # Get the user information
 name = input("What is your name? ")
-age = input("what is your age? ")
-fav_prog_lang = input("What is your favorite programming language? ")
+age = int(input("what is your age? "))
+height = float(input("What is your height in inches? "))
+
+profile_complete = True
+
+approx_birth_year = 2026 - age
+height_in_centimeters = height * 2.54
 
 
 # Response with the specifics from the user 
-print(f"Hello {name}. You are {age} years old. Your favorite programming language is {fav_prog_lang}.")
-print(f"{fav_prog_lang} is a great language.")
+print(f"Hello {name}. You are {age} years old.")
+print(f"You were born in {approx_birth_year}.")
+print(f"You are {height_in_centimeters} centimeters tall.") 
+print(f"Profile complete: {profile_complete}")
