@@ -27,14 +27,6 @@ while True:
         break 
     print(" Error: Enter a positive whole number. Try again.")
 
-# Add an Optional Task Description
-task_description = input("Enter task description (optional): ")
-    
-# Add a Due Date to the task
-while True:
-    due_date = input("Enter the due date (MM/DD): ")
-    if due_date and "/" in due_date:
-        break
 
 # Determine priority label 
 if priority == 1: 
@@ -49,8 +41,5 @@ print(f"\n{'=' * 40}")
 print(f"Task confirmed: {task_name}") 
 print(f"Priority: {label}") 
 print(f"Estimate: {minutes} min ({hours:.1f} hrs)") 
-if task_description:
-    print(f"Description: {task_description}")
-print(f"Due Date: {due_date}")
 print(f"Status: pending") 
 print(f"{'=' * 40}")
