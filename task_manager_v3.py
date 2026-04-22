@@ -48,7 +48,7 @@ def get_priority_label(priority):
     else:
         return "LOW"
 
-def display_task_summary(name, priority, minutes):
+def display_task_summary(name, priority, minutes, status):
     """Display a formatted task summary to the terminal.
        Args: Name: String
              Priority: Integer (1, 2, or 3)
@@ -62,17 +62,23 @@ def display_task_summary(name, priority, minutes):
     print(f"Task confirmed: {name}")
     print(f"Priority:   	{label}")
     print(f"Estimate:       {minutes} min ({hours:.1f} hrs)")
-    print(f"Status:     	pending")
+    print(f"Status:     	{status}")
     print(f"{border}")
 
 
-def add_task(tasks):
-    """Adds a new tuple to the current task list
-       Args: Tasks: list of current tasks
-       Return: None
+def add_task(tasks, seen_names):
     """
-    task_name, priority, minutes = get_valid_task()
-    tasks.append((task_name, priority, minutes))
+    Collect a validated task and add it to the tasks list.
+    Uses seen_names set for O(1) duplicate detection.
+    Returns True if the task was added, False if it was a duplicate.
+    """
+    name, priority, minutes = get_valid_task()
+    if name.lower() in seen_names:
+        return False
+    seen_names.add(name.lower())
+    tasks.append((name, priority, minutes, "pending"))
+    return True
+
 
 def display_all_tasks(tasks):
     """Iterates through the current task list
@@ -111,7 +117,7 @@ def display_tasks_by_priority(tasks):
             display_task_summary(*task)
         print()
 
-def show_menu(tasks):
+def show_menu(tasks, seen_names):
     while True:
         print("-"*40)
         print("MENU")
@@ -124,7 +130,10 @@ def show_menu(tasks):
         print("-"*40)
         choice = input("Enter your choice: ")
         if choice == "1":
-            add_task(tasks)  
+            if add_task(tasks, seen_names):
+                print("Task added.")
+            else:
+                print("Duplicate task name. Task not added.")                
         elif choice == "2":
             display_all_tasks(tasks)
         elif choice == "3":
@@ -152,7 +161,8 @@ def show_menu(tasks):
 
 def main():
     tasks = []
-    show_menu(tasks)
+    seen_names = set()
+    show_menu(tasks, seen_names)
 
 
 
