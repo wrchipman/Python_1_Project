@@ -4,25 +4,51 @@ TASKS_FILE = "tasks.csv"
 FIELDNAMES = ["name", "priority", "minutes", "status"]
 
 def load_tasks():
-    """Load tasks from CSV. Returns empty list if file does not exist."""
+    """Load tasks from CSV. Returns empty list on any failure."""
     try:
         with open(TASKS_FILE, "r", newline="") as f:
             reader = csv.DictReader(f)
             tasks = []
             for row in reader:
-                row["priority"] = int(row["priority"])
-                row["minutes"] = int(row["minutes"])
+                try:
+                    row["priority"] = int(row["priority"])
+                    row["minutes"] = int(row["minutes"])
+                except ValueError:
+                    continue  # Skip malformed rows silently
                 tasks.append(row)
             return tasks
     except FileNotFoundError:
         return []
+    except PermissionError:
+        print("Warning: Could not read tasks file — permission denied.")
+        return []
+    except csv.Error:
+        print("Warning: Tasks file is malformed — starting with empty list.")
+        return []
+
 
 def save_tasks(tasks):
-    """Save the current task list to CSV."""
-    with open(TASKS_FILE, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
-        writer.writeheader()
-        writer.writerows(tasks)
+    """Save the current task list to CSV. Warns on failure, does not crash."""
+    try:
+        with open(TASKS_FILE, "w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
+            writer.writeheader()
+            writer.writerows(tasks)
+    except PermissionError:
+        print("Warning: Could not save tasks — permission denied.")
+    except OSError:
+        print("Warning: Could not save tasks — disk error.")
+
+def get_valid_index(prompt, max_index):
+    """Collect and return a valid integer index. Retries on bad input."""
+    while True:
+        try:
+            value = int(input(prompt))
+            if 1 <= value <= max_index:
+                return value
+            print(f"Please enter a number between 1 and {max_index}.")
+        except ValueError:
+            print("Please enter a valid number.")
 
 def get_valid_task_name(seen_names):
     """Collect, normalize, and return a unique non-empty task name."""
@@ -168,20 +194,23 @@ def display_total_time(tasks):
     print(f"Total tasks: {total_tasks}")
     print(f"Total minutes: {total_minutes}") 
 
+def print_menu():
+    print("-"*40)
+    print("MENU")
+    print("1. Add a new task")
+    print("2. View tasks")
+    print("3. Remove last task")
+    print("4. Get task count")
+    print("5. Display tasks by priority")
+    print("6. Search tasks")
+    print("7. Complete Task")
+    print("8. Exit")
+    print("-"*40)
+
 def show_menu(tasks, seen_names):
     while True:
-        print("-"*40)
-        print("MENU")
-        print("1. Add a new task")
-        print("2. View tasks")
-        print("3. Remove last task")
-        print("4. Get task count")
-        print("5. Display tasks by priority")
-        print("6. Search tasks")
-        print("7. Complete Task")
-        print("8. Exit")
-        print("-"*40)
-        choice = input("Enter your choice: ")
+        print_menu()
+        choice = str(get_valid_index("Enter your choice: ", 8))
         if choice == "1":
             add_task(tasks, seen_names)              
         elif choice == "2":
@@ -195,7 +224,8 @@ def show_menu(tasks, seen_names):
         elif choice == "6":
             search_tasks(tasks, input("Enter search query: ")) 
         elif choice == "7":
-            index = int(input("Enter task index to mark as completed: ")) - 1
+            index = int(get_valid_index("Enter task index to mark as completed: ", len(tasks) + 1))
+            index = index - 1
             complete_task(tasks, index)
         elif choice == "8":
             save_tasks(tasks)
