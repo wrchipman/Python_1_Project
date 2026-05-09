@@ -1,16 +1,18 @@
 # task_manager_v4.py
 # Dictionary upgrade to v3.
 
-def get_valid_task_name():
-    """Collect and return a non-empty task name from the user.
-       Args: None
-       Return: String
-    """
+def get_valid_task_name(seen_names):
+    """Collect, normalize, and return a unique non-empty task name."""
     while True:
-        name = input("Task name: ")
-        if name:
-            return name
-        print("Error: Task name cannot be empty. Try again.")
+        raw = input("Enter task name: ")
+        name = raw.strip().capitalize()
+        if not name:
+            print("Error: Task name cannot be empty.")
+            continue
+        if name.lower() in seen_names:
+            print("Duplicate task name — not added.")
+            continue
+        return name
 
 def get_valid_priority():
     """Collect and return a valid priority (1-3) from the user.
@@ -46,31 +48,12 @@ def get_priority_label(priority):
     else:
         return "LOW"
 
-# def display_task_summary(task):
-#     """Display a formatted task summary to the terminal.
-#        Args: Name: String
-#              Priority: Integer (1, 2, or 3)
-#              Minutes: Integer
-#        Return: None
-#     """
-#     border = "=" * 40
-#     print(f"\n{border}")
-#     print(f"Task confirmed: {task["name"]}")
-#     print(f"Priority:   	{get_priority_label(task["priority"])}")
-#     print(f"Estimate:       {task["minutes"]} min ({task["minutes"] / 60:.1f} hrs)")
-#     print(f"Status:     	{task["status"]}")
-#     print(f"{border}")
-
 
 def add_task(tasks, seen_names):
     """
     Collect a validated task and add it to the tasks list.
-    Uses seen_names set for O(1) duplicate detection.
-    Returns True if the task was added, False if it was a duplicate.
     """
-    name, priority, minutes = get_valid_task()
-    if name.lower() in seen_names:
-        return False
+    name, priority, minutes = get_valid_task(seen_names)
     seen_names.add(name.lower())
     task = { 
         "name": name,
@@ -79,7 +62,6 @@ def add_task(tasks, seen_names):
         "status": "pending" 
     }
     tasks.append(task)
-    return True
 
 
 def display_all_tasks(tasks):
@@ -93,12 +75,13 @@ def display_all_tasks(tasks):
         print(f"Task: {i}.")
         display_task(task)
     print(f"\n{border}")
-def get_valid_task():
+
+def get_valid_task(seen_names):
     """Call the three collection functions and return all values as a tuple.
        Args: None
        Return: Tuple (Name: String, Priority: Integer, Minutes: Integer)    
     """
-    task_name = get_valid_task_name()
+    task_name = get_valid_task_name(seen_names)
     priority  = get_valid_priority()
     minutes   = get_valid_minutes()
     return task_name, priority, minutes
@@ -121,6 +104,38 @@ def display_tasks_by_priority(tasks):
             display_task(task)
         print()
 
+def display_task(task):
+    """Print a formatted aligned summary of a single task dictionary."""
+    print(f"  {'Name':<12} {task['name']}")
+    print(f"  {'Priority':<12} {task['priority']}")
+    print(f"  {'Minutes':<12} {task['minutes']}")
+    print(f"  {'Status':<12} {task['status'].upper()}")
+
+def search_tasks(tasks, query):
+    """Search tasks by name substring. Case-insensitive."""
+    normalized = query.strip().lower()
+    results = [t for t in tasks if normalized in t["name"].lower()]
+    if not results:
+        print("No matching tasks found.")
+    for task in results:
+        display_task(task)
+
+def remove_last_task(tasks):
+    """Remove the last task from the tasks list."""
+    if tasks:
+        tasks.pop()
+        print("Last task removed.")
+    else:
+        print("No tasks to remove.")
+
+def display_total_time(tasks):
+    total_tasks = len(tasks)
+    total_minutes = 0
+    for task in tasks:
+        total_minutes += task["minutes"]
+    print(f"Total tasks: {total_tasks}")
+    print(f"Total minutes: {total_minutes}") 
+
 def show_menu(tasks, seen_names):
     while True:
         print("-"*40)
@@ -130,42 +145,27 @@ def show_menu(tasks, seen_names):
         print("3. Remove last task")
         print("4. Get task count")
         print("5. Display tasks by priority")
-        print("6. Exit")
+        print("6. Search tasks")
+        print("7. Exit")
         print("-"*40)
         choice = input("Enter your choice: ")
         if choice == "1":
-            if add_task(tasks, seen_names):
-                print("Task added.")
-            else:
-                print("Duplicate task name. Task not added.")                
+            add_task(tasks, seen_names)              
         elif choice == "2":
             display_all_tasks(tasks)
         elif choice == "3":
-            if tasks:
-                tasks.pop()
-                print("Last task removed.")
-            else:
-                print("No tasks to remove.")    
+            remove_last_task(tasks)    
         elif choice == "4":
-            total_tasks = len(tasks)
-            total_minutes = 0
-            for task in tasks:
-                total_minutes += task["minutes"]
-            print(f"Total tasks: {total_tasks}")
-            print(f"Total minutes: {total_minutes}")       
+            display_total_time(tasks)      
         elif choice == "5":
-            display_tasks_by_priority(tasks)    
+            display_tasks_by_priority(tasks)
         elif choice == "6":
+            search_tasks(tasks, input("Enter search query: ")) 
+        elif choice == "7":
             print("Goodbye! Your tasks have been saved.")
             break
         else:
             print("Invalid choice. Please try again.")
-
-def display_task(task):
-    """Print a labeled summary of a single task dictionary."""
-    for key, value in task.items():
-        print(f"  {key}: {value}")
-
 
 def main():
     tasks = []
