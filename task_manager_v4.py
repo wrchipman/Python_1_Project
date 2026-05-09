@@ -1,7 +1,13 @@
 import csv
+import os
+import math
+import random
+from datetime import datetime, timedelta
 
-TASKS_FILE = "tasks.csv"
-FIELDNAMES = ["name", "priority", "minutes", "status"]
+TASKS_FILE = os.path.join("data", "tasks.csv")
+FIELDNAMES = ["id", "name", "priority", "minutes", "status", "created"]
+DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S"
+
 
 def load_tasks():
     """Load tasks from CSV. Returns empty list on any failure."""
@@ -13,11 +19,14 @@ def load_tasks():
                 try:
                     row["priority"] = int(row["priority"])
                     row["minutes"] = int(row["minutes"])
+                    created_str = row["created"].split('.')[0]
+                    row["created"] = datetime.strptime(created_str, DATETIME_FORMAT)
                 except ValueError:
                     continue  # Skip malformed rows silently
                 tasks.append(row)
             return tasks
     except FileNotFoundError:
+        print("Warning: Tasks file not found — starting with empty list.")
         return []
     except PermissionError:
         print("Warning: Could not read tasks file — permission denied.")
@@ -31,6 +40,10 @@ def save_tasks(tasks):
     """Save the current task list to CSV. Warns on failure, does not crash."""
     try:
         with open(TASKS_FILE, "w", newline="") as f:
+            for task in tasks:
+                row = dict(task)
+                row["created"] = task["created"].strftime(DATETIME_FORMAT)
+
             writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
             writer.writeheader()
             writer.writerows(tasks)
@@ -38,6 +51,24 @@ def save_tasks(tasks):
         print("Warning: Could not save tasks — permission denied.")
     except OSError:
         print("Warning: Could not save tasks — disk error.")
+
+def task_age_display(task):
+    """Return a human-readable string describing how old a task is."""
+    delta = datetime.now() - task["created"]
+    if delta.days == 0:
+        return "Created today"
+    elif delta.days == 1:
+        return "Created yesterday"
+    else:
+        return f"Created {delta.days} days ago"
+
+def task_stats(tasks):
+    """Print total task count, total minutes, and total hours ceiling-rounded."""
+    total_minutes = sum(t["minutes"] for t in tasks)
+    print(f"  Total tasks   : {len(tasks)}")
+    print(f"  Total minutes : {total_minutes}")
+    print(f"  Total hours   : {math.ceil(total_minutes / 60)}")
+
 
 def get_valid_index(prompt, max_index):
     """Collect and return a valid integer index. Retries on bad input."""
@@ -110,6 +141,9 @@ def add_task(tasks, seen_names):
         "minutes": minutes,
         "status": "pending" 
     }
+    task["id"] = random.randint(1000, 9999)
+    task["created"] = datetime.now()
+
     tasks.append(task)
     save_tasks(tasks)
     print("Task added.")
@@ -164,10 +198,12 @@ def display_tasks_by_priority(tasks):
 
 def display_task(task):
     """Print a formatted aligned summary of a single task dictionary."""
+    print(f"  {'ID':<12} {task['id']}")
     print(f"  {'Name':<12} {task['name']}")
     print(f"  {'Priority':<12} {task['priority']}")
     print(f"  {'Minutes':<12} {task['minutes']}")
     print(f"  {'Status':<12} {task['status'].upper()}")
+    print(f"  {'Age':<12} {task_age_display(task)}")
 
 def search_tasks(tasks, query):
     """Search tasks by name substring. Case-insensitive."""
@@ -204,13 +240,15 @@ def print_menu():
     print("5. Display tasks by priority")
     print("6. Search tasks")
     print("7. Complete Task")
-    print("8. Exit")
+    print("8. Task Statistics")
+    print("9. Select Random Task")
+    print("10. Exit")
     print("-"*40)
 
 def show_menu(tasks, seen_names):
     while True:
         print_menu()
-        choice = str(get_valid_index("Enter your choice: ", 8))
+        choice = str(get_valid_index("Enter your choice: ", 10))
         if choice == "1":
             add_task(tasks, seen_names)              
         elif choice == "2":
@@ -228,6 +266,13 @@ def show_menu(tasks, seen_names):
             index = index - 1
             complete_task(tasks, index)
         elif choice == "8":
+            task_stats(tasks)
+        elif choice == "9":
+            if tasks:
+                display_task(random.choice(tasks))
+            else:
+                print("No tasks to select from.")   
+        elif choice == "10":
             save_tasks(tasks)
             print("Goodbye! Your tasks have been saved.")
             break
@@ -235,10 +280,10 @@ def show_menu(tasks, seen_names):
             print("Invalid choice. Please try again.")
 
 def main():
+    os.makedirs("data", exist_ok=True)
     tasks = load_tasks()
     seen_names = {task["name"].lower() for task in tasks}
     show_menu(tasks, seen_names)
 
 if __name__ == "__main__":
     main()
-
