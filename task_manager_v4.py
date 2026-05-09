@@ -1,5 +1,28 @@
-# task_manager_v4.py
-# Dictionary upgrade to v3.
+import csv
+
+TASKS_FILE = "tasks.csv"
+FIELDNAMES = ["name", "priority", "minutes", "status"]
+
+def load_tasks():
+    """Load tasks from CSV. Returns empty list if file does not exist."""
+    try:
+        with open(TASKS_FILE, "r", newline="") as f:
+            reader = csv.DictReader(f)
+            tasks = []
+            for row in reader:
+                row["priority"] = int(row["priority"])
+                row["minutes"] = int(row["minutes"])
+                tasks.append(row)
+            return tasks
+    except FileNotFoundError:
+        return []
+
+def save_tasks(tasks):
+    """Save the current task list to CSV."""
+    with open(TASKS_FILE, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        writer.writerows(tasks)
 
 def get_valid_task_name(seen_names):
     """Collect, normalize, and return a unique non-empty task name."""
@@ -62,7 +85,16 @@ def add_task(tasks, seen_names):
         "status": "pending" 
     }
     tasks.append(task)
+    save_tasks(tasks)
+    print("Task added.")
 
+def complete_task(tasks, index):
+    if 0 <= index < len(tasks):
+        tasks[index]["status"] = "completed"
+        save_tasks(tasks)
+        print("Task marked as completed.")
+    else:
+        print("Invalid task index.")    
 
 def display_all_tasks(tasks):
     """Iterates through the current task list
@@ -146,7 +178,8 @@ def show_menu(tasks, seen_names):
         print("4. Get task count")
         print("5. Display tasks by priority")
         print("6. Search tasks")
-        print("7. Exit")
+        print("7. Complete Task")
+        print("8. Exit")
         print("-"*40)
         choice = input("Enter your choice: ")
         if choice == "1":
@@ -162,19 +195,19 @@ def show_menu(tasks, seen_names):
         elif choice == "6":
             search_tasks(tasks, input("Enter search query: ")) 
         elif choice == "7":
+            index = int(input("Enter task index to mark as completed: ")) - 1
+            complete_task(tasks, index)
+        elif choice == "8":
+            save_tasks(tasks)
             print("Goodbye! Your tasks have been saved.")
             break
         else:
             print("Invalid choice. Please try again.")
 
 def main():
-    tasks = []
-    seen_names = set()
+    tasks = load_tasks()
+    seen_names = {task["name"].lower() for task in tasks}
     show_menu(tasks, seen_names)
-
-
-
-
 
 if __name__ == "__main__":
     main()
