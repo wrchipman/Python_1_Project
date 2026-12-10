@@ -1,15 +1,11 @@
 # task_input_v2.py 
 # Upgraded task_input.py -- retries on invalid input instead of exiting
-print("=" * 40) 
-print(" ADD A NEW TASK") 
-print("=" * 40)
-
 # Collect and validate task name 
 while True: 
-    task_name = input("Task name: ") 
+    task_name = input("Task name: ").strip() 
     if task_name: 
         break 
-    print(" Error: Task name cannot be empty. Try again.")
+    print("  Error: Task name cannot be empty. Try again.")
 
 # Collect and validate priority 
 while True: 
@@ -17,7 +13,7 @@ while True:
     if priority_input in ["1", "2", "3"]: 
         priority = int(priority_input) 
         break 
-    print(" Error: Priority must be 1, 2, or 3. Try again.")
+    print("  Error: Priority must be 1, 2, or 3. Try again.")
 
 # Collect and validate estimated minutes 
 while True: 
@@ -25,7 +21,7 @@ while True:
     if minutes_input.isdigit() and int(minutes_input) > 0: 
         minutes = int(minutes_input) 
         break 
-    print(" Error: Enter a positive whole number. Try again.")
+    print("  Error: Enter a positive whole number. Try again.")
 
 
 # Determine priority label 
