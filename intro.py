@@ -1,12 +1,12 @@
 # This program prints out information about me
 
 name = "William C."
-skill = "Python"
-goal = "Create a website"
+topic = "Python"
+goal = "create full websites"
 
 # This block of code prints my name and what I am learning
-print(f"My name is {name}") 
-print(f"I am learning {skill}")
+print(name)
+print(f"I am learning {topic}")
 
 # This code prints what my goals are
-print(f"My goal is to {goal.lower()} in {skill}")
+print(f"I want to learn to {goal} in {topic}")
