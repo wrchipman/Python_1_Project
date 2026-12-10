@@ -60,9 +60,9 @@ def display_task_summary(name, priority, minutes):
     border = "=" * 40
     print(f"\n{border}")
     print(f"Task confirmed: {name}")
-    print(f"Priority:   	{label}")
-    print(f"Estimate:       {minutes} min ({hours:.1f} hrs)")
-    print(f"Status:     	pending")
+    print(f"Priority: {label}")
+    print(f"Estimate: {minutes} min ({hours:.1f} hrs)")
+    print("Status: pending")
     print(f"{border}")
 
 def get_valid_task():
