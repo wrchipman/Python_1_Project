@@ -1,7 +1,5 @@
-# task_manager_v2.py
-# Composite function upgrade of task_manager_v1.py.
-# get_valid_task() calls the three collection functions
-# and returns all values as a tuple for the caller to unpack.
+# task_manager_v3.py
+# Multi-task upgrade of task_manager_v2.py: tasks are kept in a list.
 
 def get_valid_task_name():
     """Collect and return a non-empty task name from the user.
@@ -60,28 +58,10 @@ def display_task_summary(name, priority, minutes):
     border = "=" * 40
     print(f"\n{border}")
     print(f"Task confirmed: {name}")
-    print(f"Priority:   	{label}")
-    print(f"Estimate:       {minutes} min ({hours:.1f} hrs)")
-    print(f"Status:     	pending")
+    print(f"Priority: {label}")
+    print(f"Estimate: {minutes} min ({hours:.1f} hrs)")
+    print("Status: pending")
     print(f"{border}")
-
-
-def add_task(tasks):
-    """Adds a new tuple to the current task list
-       Args: Tasks: list of current tasks
-       Return: None
-    """
-    task_name, priority, minutes = get_valid_task()
-    tasks.append((task_name, priority, minutes))
-
-def display_all_tasks(tasks):
-    """Iterates through the current task list
-       Args: Tasks: list of current tasks
-       Return: None
-    """
-    for i, task in enumerate(tasks, start=1):
-        print(f"Task: {i}.")
-        display_task_summary(*task)
 
 def get_valid_task():
     """Call the three collection functions and return all values as a tuple.
@@ -93,61 +73,61 @@ def get_valid_task():
     minutes   = get_valid_minutes()
     return task_name, priority, minutes
 
-def display_tasks_by_priority(tasks):
-    """Displays tasks by priority
-       Args: Tasks: list of current tasks
-       Return: None
-    """
-    priorities = {}
-    for task in tasks:
-        priority = task[1]
-        if priority in priorities:
-            priorities[priority].append(task)
-        else:
-            priorities[priority] = [task]
-    for priority, tasks in sorted(priorities.items()):
-        print(f"Priority: {get_priority_label(priority)}")
-        for task in tasks:
-            display_task_summary(*task)
-        print()
+def add_task(tasks):
+    """Collect a validated task and append it to the tasks list."""
+    tasks.append(get_valid_task())
+
+def display_all_tasks(tasks):
+    """Print every task, grouped by priority: HIGH, then MEDIUM, then LOW."""
+    print("--- HIGH ---")
+    for number, task in enumerate(tasks, start=1):
+        name, priority, minutes = task
+        if priority == 1:
+            print(f"{number}. {name} | {get_priority_label(priority)} | {minutes} min")
+    print("--- MEDIUM ---")
+    for number, task in enumerate(tasks, start=1):
+        name, priority, minutes = task
+        if priority == 2:
+            print(f"{number}. {name} | {get_priority_label(priority)} | {minutes} min")
+    print("--- LOW ---")
+    for number, task in enumerate(tasks, start=1):
+        name, priority, minutes = task
+        if priority == 3:
+            print(f"{number}. {name} | {get_priority_label(priority)} | {minutes} min")
 
 def show_menu(tasks):
+    """Run the menu loop until the user quits."""
     while True:
-        print("-"*40)
+        print("-" * 40)
         print("MENU")
-        print("1. Add a new task")
-        print("2. View tasks")
-        print("3. Remove last task")
-        print("4. Get task count")
-        print("5. Display tasks by priority")
-        print("6. Exit")
-        print("-"*40)
+        print("1. Add Task")
+        print("2. View Tasks")
+        print("3. Remove Last Task")
+        print("4. Task Count")
+        print("5. Quit")
+        print("-" * 40)
         choice = input("Enter your choice: ")
         if choice == "1":
-            add_task(tasks)  
+            add_task(tasks)
         elif choice == "2":
             display_all_tasks(tasks)
         elif choice == "3":
             if tasks:
-                tasks.pop()
-                print("Last task removed.")
+                removed = tasks.pop()
+                print(f"Removed: {removed[0]}.")
             else:
-                print("No tasks to remove.")    
+                print("No tasks to remove.")
         elif choice == "4":
-            total_tasks = len(tasks)
             total_minutes = 0
             for task in tasks:
                 total_minutes += task[2]
-            print(f"Total tasks: {total_tasks}")
-            print(f"Total minutes: {total_minutes}")       
+            print(f"Total tasks: {len(tasks)}")
+            print(f"Total minutes: {total_minutes}")
         elif choice == "5":
-            display_tasks_by_priority(tasks)    
-        elif choice == "6":
-            print("Goodbye! Your tasks have been saved.")
+            print("Goodbye!")
             break
         else:
             print("Invalid choice. Please try again.")
-
 
 
 def main():
@@ -155,9 +135,5 @@ def main():
     show_menu(tasks)
 
 
-
-
-
 if __name__ == "__main__":
     main()
-
