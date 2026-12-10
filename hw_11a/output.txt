@@ -1,0 +1,23 @@
+Python 3.10.12
+
+=== python3 stock_records.py ===
+tea: 12 at 3.5
+rice: 5 at 2.25
+salt: 30 at 0.8
+tea: 20 at 3.5
+rice: 5 at 2.25
+salt: 30 at 0.8
+<class 'tuple'>
+
+=== python3 tuple_fixes.py ===
+1
+('latte', 'oat', 4.75)
+latte oat 4.5
+('latte', 'mocha', 'tea')
+
+=== python3 tuple_fixes_original.py  (exit 1) ===
+5
+Traceback (most recent call last):
+  File "tuple_fixes_original.py", line 7, in <module>
+    drink[2] = 4.75
+TypeError: 'tuple' object does not support item assignment

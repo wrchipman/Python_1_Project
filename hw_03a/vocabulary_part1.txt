@@ -1,0 +1,8 @@
+data type: the kind of value, which decides what you can do with it. type("hi")
+int: a whole number. 12
+float: a number with a decimal point. 2.5
+str: text in quotes. "42"
+bool: True or False. is_open = True
+None: no value at all. It is not 0, which is a number, and not "", which is empty text. result = None
+type(): reports the type of a value. type(3.0)
+literal: a value written directly in the code. "Monday"

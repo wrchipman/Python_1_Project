@@ -1,0 +1,66 @@
+Python 3.10.12
+
+=== REPL session: profile.repl ===
+>>> profile = {"name": "Sam", "field": "networking", "years": 4, "tools": ["Wireshark", "Git", "VS Code"]}
+>>> profile.get("field")
+'networking'
+>>> profile.get("email", "not given")
+'not given'
+>>> len(profile)
+4
+>>> profile["city"] = "Denver"
+>>> print(profile)
+{'name': 'Sam', 'field': 'networking', 'years': 4, 'tools': ['Wireshark', 'Git', 'VS Code'], 'city': 'Denver'}
+>>> len(profile)
+5
+>>> profile["years"] += 1
+>>> print(profile)
+{'name': 'Sam', 'field': 'networking', 'years': 5, 'tools': ['Wireshark', 'Git', 'VS Code'], 'city': 'Denver'}
+>>> "email" in profile
+False
+>>> "city" in profile
+True
+>>> for key, value in profile.items():
+...     print(f"{key}: {value}")
+... 
+name: Sam
+field: networking
+years: 5
+tools: ['Wireshark', 'Git', 'VS Code']
+city: Denver
+>>> profile.keys()
+dict_keys(['name', 'field', 'years', 'tools', 'city'])
+>>> profile.values()
+dict_values(['Sam', 'networking', 5, ['Wireshark', 'Git', 'VS Code'], 'Denver'])
+>>> list(profile.keys())
+['name', 'field', 'years', 'tools', 'city']
+
+=== python3 bug1_original.py ===
+2
+
+=== python3 bug2_original.py  (exit 1) ===
+Traceback (most recent call last):
+  File "bug2_original.py", line 2, in <module>
+    minutes = {["home", "work"]: 25}
+TypeError: unhashable type: 'list'
+
+=== python3 bug3_original.py  (exit 1) ===
+Traceback (most recent call last):
+  File "bug3_original.py", line 3, in <module>
+    print(discounts["coffee"])
+KeyError: 'coffee'
+
+=== python3 bug4_original.py ===
+4
+
+=== python3 dict_fixes.py ===
+3
+25
+0
+5
+
+=== python3 vote_tally.py ===
+tea: 3
+coffee: 2
+juice: 1
+tea

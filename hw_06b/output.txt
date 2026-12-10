@@ -1,0 +1,61 @@
+Python 3.10.12
+
+=== python3 number_analysis.py ===
+Even numbers: 10, sum 110
+Odd numbers: 10, sum 100
+
+=== python3 number_analysis_check.py ===
+Even numbers: 2, sum 6
+Odd numbers: 3, sum 9
+
+=== python3 pattern_printer.py ===
+How big? 3
+#
+##
+###
+Hashes: 6
+
+1 2 3 
+2 4 6 
+3 6 9 
+
+=== python3 pattern_printer.py ===
+How big? 4
+#
+##
+###
+####
+Hashes: 10
+
+1 2 3 4 
+2 4 6 8 
+3 6 9 12 
+4 8 12 16 
+
+=== python3 pattern_printer.py ===
+How big? 1
+#
+Hashes: 1
+
+1 
+
+=== python3 pattern_printer.py ===
+How big? 0
+Hashes: 0
+
+
+=== python3 string_analysis.py ===
+Enter a sentence: Hello World 42
+Characters: 14
+Uppercase: 2
+Lowercase: 8
+Spaces: 2
+Digits: 2
+
+=== python3 string_analysis.py ===
+Enter a sentence: Hello, World!
+Characters: 13
+Uppercase: 2
+Lowercase: 8
+Spaces: 1
+Digits: 0

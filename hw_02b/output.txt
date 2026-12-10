@@ -1,0 +1,48 @@
+Python 3.10.12
+
+=== python3 break1_missing_paren.py  (exit 1) ===
+  File "break1_missing_paren.py", line 9
+    print(f"Hello, {name}."
+         ^
+SyntaxError: '(' was never closed
+
+=== python3 break2_misspelled_name.py  (exit 1) ===
+What is your name? Maya
+what is your age? 30
+What is your favorite programming language? Python
+Profile
+Your profile summary
+Traceback (most recent call last):
+  File "break2_misspelled_name.py", line 9, in <module>
+    print(f"Hello, {nmae}.")
+NameError: name 'nmae' is not defined
+
+=== python3 break3a_one_word_no_quotes.py  (exit 1) ===
+What is your name? Maya
+what is your age? 30
+What is your favorite programming language? Python
+Traceback (most recent call last):
+  File "break3a_one_word_no_quotes.py", line 7, in <module>
+    print(Profile)
+NameError: name 'Profile' is not defined
+
+=== python3 break3b_several_words_no_quotes.py  (exit 1) ===
+  File "break3b_several_words_no_quotes.py", line 8
+    print(Your profile summary)
+          ^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+
+=== python3 break4_indent.py  (exit 1) ===
+  File "break4_indent.py", line 10
+    print(f"You are {age} years old.")
+IndentationError: unexpected indent
+
+=== python3 errors_practice.py ===
+What is your name? Maya
+what is your age? 30
+What is your favorite programming language? Python
+Profile
+Your profile summary
+Hello, Maya.
+You are 30 years old.
+Your favorite programming language is Python.

@@ -1,0 +1,34 @@
+Python 3.10.12
+
+=== python3 flag_practice.py ===
+Search for an ingredient: eggs
+In the pantry: eggs
+Points: 4
+Score: 4
+Points: 7
+Score: 11
+Game over.
+
+=== python3 flag_practice.py ===
+Search for an ingredient: Eggs
+No Eggs in the pantry.
+Points: 12
+Score: 12
+Game over.
+
+=== python3 loop_vocab_part2.py ===
+Type y or n: maybe
+Type y or n: y
+Word (or stop): hello
+Word (or stop): stop
+
+=== python3 sentinel_practice.py ===
+Number (or done): 4
+Number (or done): 10
+Number (or done): 6
+Number (or done): done
+Total: 20
+
+=== python3 sentinel_practice.py ===
+Number (or done): done
+Total: 0

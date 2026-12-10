@@ -1,0 +1,26 @@
+Python 3.10.12
+
+=== python3 invoice_split.py ===
+Hours: 50
+Fee: 900.0
+Hours: 10
+Fee: 1425.0
+Hours: 50
+Fee: 6412.5
+Hours must be at least 1.
+
+=== python3 invoice_split_original.py ===
+Hours: 50
+Fee: 900.0
+Hours: 10
+Fee: 1425.0
+Hours: 50
+Fee: 6412.5
+Hours must be at least 1.
+
+=== python3 pure_check.py ===
+Months: 6
+Your fee is 150
+
+=== python3 pure_check_original.py ===
+(no output)

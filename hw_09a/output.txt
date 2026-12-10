@@ -1,0 +1,23 @@
+Python 3.10.12
+
+=== python3 receipt_dry.py ===
+Dine-in: 21.6
+Takeout: 54.0
+12
+40
+
+=== python3 receipt_dry_original.py ===
+(no output)
+
+=== python3 unpack_practice.py ===
+That is 5 km and 300 m.
+Pace: 5.0 minutes per km
+No distance, so no pace.
+(5, 300)
+300 5
+
+=== python3 unpack_three_names.py  (exit 1) ===
+Traceback (most recent call last):
+  File "unpack_three_names.py", line 5, in <module>
+    first, second, third = split_distance(5300)
+ValueError: not enough values to unpack (expected 3, got 2)

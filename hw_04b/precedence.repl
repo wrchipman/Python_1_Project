@@ -1,0 +1,7 @@
+2 + 3 * 4
+(2 + 3) * 4
+10 > 5 + 3
+10 - 5 > 3 and 2 * 3 == 6
+True or False and False
+(True or False) and False
+not True or True and False

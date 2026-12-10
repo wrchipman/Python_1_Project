@@ -1,0 +1,73 @@
+Python 3.10.12
+
+=== REPL session: datetime.repl ===
+>>> import datetime
+>>> datetime.datetime.now()
+datetime.datetime(2026, 12, 10, 21, 30, 37, 845282)
+>>> from datetime import datetime
+>>> datetime.now()
+datetime.datetime(2026, 12, 10, 21, 30, 37, 845438)
+>>> datetime.datetime.now()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+>>> stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+>>> type(datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S"))
+<class 'datetime.datetime'>
+>>> datetime.strptime(stamp, "%d/%m/%Y")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "/usr/lib/python3.10/_strptime.py", line 568, in _strptime_datetime
+    tt, fraction, gmtoff_fraction = _strptime(data_string, format)
+  File "/usr/lib/python3.10/_strptime.py", line 349, in _strptime
+    raise ValueError("time data %r does not match format %r" %
+ValueError: time data '2026-12-10 21:30:37' does not match format '%d/%m/%Y'
+>>> gap = datetime(2026, 3, 10, 6, 45) - datetime(2026, 3, 8, 22, 15)
+>>> gap.days, gap.seconds, gap.total_seconds()
+(1, 30600, 117000.0)
+>>> (datetime(2026, 3, 8, 22, 15) - datetime(2026, 3, 10, 6, 45)).days
+-2
+
+=== python3 class_bookings.py ===
+12.0
+12:00:00
+
+=== python3 class_bookings_original.py  (exit 1) ===
+Traceback (most recent call last):
+  File "class_bookings_original.py", line 16, in <module>
+    start = read_slot("2026-12-12 07:30")
+  File "class_bookings_original.py", line 6, in read_slot
+    return datetime.strptime(text, SLOT_FORMAT)
+AttributeError: module 'datetime' has no attribute 'strptime'
+
+=== python3 locker_status.py ===
+Not due yet
+Overdue today
+Overdue since yesterday
+Overdue by 5 days
+
+=== class_bookings.py after fix 1 only ===
+Traceback (most recent call last):
+  File "class_bookings.py", line 16, in <module>
+    start = read_slot("2026-12-12 07:30")
+  File "class_bookings.py", line 6, in read_slot
+    return datetime.strptime(text, SLOT_FORMAT)
+  File "/usr/lib/python3.10/_strptime.py", line 568, in _strptime_datetime
+    tt, fraction, gmtoff_fraction = _strptime(data_string, format)
+  File "/usr/lib/python3.10/_strptime.py", line 349, in _strptime
+    raise ValueError("time data %r does not match format %r" %
+ValueError: time data '2026-12-12 07:30' does not match format '%Y/%m/%d %H:%M'
+
+=== class_bookings.py after fix 2 only ===
+-12.0
+Traceback (most recent call last):
+  File "class_bookings.py", line 22, in <module>
+    print(booking["start"] - now)
+TypeError: unsupported operand type(s) for -: 'str' and 'datetime.datetime'
+
+=== class_bookings.py after fix 3 only ===
+12.0
+Traceback (most recent call last):
+  File "class_bookings.py", line 22, in <module>
+    print(booking["start"] - now)
+TypeError: unsupported operand type(s) for -: 'str' and 'datetime.datetime'

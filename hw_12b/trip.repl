@@ -1,0 +1,19 @@
+trip = {"place": "Lisbon", "days": 4, "budget": {"food": 200, "hotel": 500}}
+result = trip.update({"days": 5, "month": "May"})
+print(trip)
+print(result)
+trip.pop("month")
+print(trip)
+trip.pop("visa", "not needed")
+len(trip)
+trip["budget"]["food"]
+trip["budget"]["travel"] = 150
+print(trip)
+for key, value in trip["budget"].items():
+    print(f"{key}: {value}")
+
+costs = trip["budget"]
+costs["hotel"] = 450
+print(trip["budget"]["hotel"])
+# update() changes the dictionary in place and returns None.
+# costs is a second name for the same inner dictionary, so trip changed too.

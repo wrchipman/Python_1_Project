@@ -1,0 +1,97 @@
+Python 3.10.12
+
+=== REPL session: conversion_investigation.repl ===
+>>> int(3.9)
+3
+>>> type(int(3.9))
+<class 'int'>
+>>> int(3.1)
+3
+>>> type(int(3.1))
+<class 'int'>
+>>> int(-3.9)
+-3
+>>> type(int(-3.9))
+<class 'int'>
+>>> float(5)
+5.0
+>>> type(float(5))
+<class 'float'>
+>>> float("3.14")
+3.14
+>>> type(float("3.14"))
+<class 'float'>
+>>> str(42) + str(8)
+'428'
+>>> type(str(42) + str(8))
+<class 'str'>
+>>> int(True)
+1
+>>> type(int(True))
+<class 'int'>
+>>> int(False)
+0
+>>> type(int(False))
+<class 'int'>
+>>> int("4.5")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+ValueError: invalid literal for int() with base 10: '4.5'
+>>> float("1,200")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+ValueError: could not convert string to float: '1,200'
+>>> bool(0)
+False
+>>> type(bool(0))
+<class 'bool'>
+>>> bool(1)
+True
+>>> type(bool(1))
+<class 'bool'>
+>>> bool("")
+False
+>>> type(bool(""))
+<class 'bool'>
+>>> bool("hello")
+True
+>>> type(bool("hello"))
+<class 'bool'>
+
+=== python3 snippet1_fixed.py ===
+Age: 25
+35
+
+=== python3 snippet1_original.py  (exit 1) ===
+Age: 25
+Traceback (most recent call last):
+  File "snippet1_original.py", line 2, in <module>
+    result = age + 10
+TypeError: can only concatenate str (not "int") to str
+
+=== python3 snippet2_fixed.py ===
+Hello, Bill. You are 30 years old.
+
+=== python3 snippet2_original.py  (exit 1) ===
+Traceback (most recent call last):
+  File "snippet2_original.py", line 2, in <module>
+    print("Hello, " + name + ". You are " + 30 + " years old.")
+TypeError: can only concatenate str (not "int") to str
+
+=== python3 snippet3_fixed.py ===
+3.14
+
+=== python3 snippet3_original.py  (exit 1) ===
+Traceback (most recent call last):
+  File "snippet3_original.py", line 2, in <module>
+    y = int(x)
+ValueError: invalid literal for int() with base 10: '3.14'
+
+=== python3 snippet4_fixed.py ===
+20.0
+
+=== python3 snippet4_original.py  (exit 1) ===
+Traceback (most recent call last):
+  File "snippet4_original.py", line 3, in <module>
+    print(price - discount)
+TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'

@@ -1,0 +1,44 @@
+Python 3.10.12
+
+=== REPL session: booleans.repl ===
+>>> 10 > 5 and 3 < 8
+True
+>>> 10 > 5 and 3 > 8
+False
+>>> 10 > 5 or 3 > 8
+True
+>>> not (10 > 5)
+False
+>>> True and not False
+True
+>>> False or not True
+False
+>>> age = 16
+>>> has_card = True
+>>> owes_fine = False
+>>> has_card and owes_fine
+False
+>>> owes_fine or age >= 18
+False
+>>> age >= 13 and age <= 17
+True
+>>> age >= 13 and age <= 15
+False
+>>> not (has_card and owes_fine)
+True
+
+=== REPL session: precedence.repl ===
+>>> 2 + 3 * 4
+14
+>>> (2 + 3) * 4
+20
+>>> 10 > 5 + 3
+True
+>>> 10 - 5 > 3 and 2 * 3 == 6
+True
+>>> True or False and False
+True
+>>> (True or False) and False
+False
+>>> not True or True and False
+False

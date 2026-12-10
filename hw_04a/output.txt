@@ -1,0 +1,72 @@
+Python 3.10.12
+
+=== REPL session: operators.repl ===
+>>> -10 // 3
+-4
+>>> -10 // -3
+3
+>>> 10 // -3
+-4
+>>> 0 % 5
+0
+>>> 5 % 5
+0
+>>> 6 % 5
+1
+>>> 100 % 7
+2
+>>> 5 + 2.0
+7.0
+>>> 5 * 2.0
+10.0
+>>> 5 // 2.0
+2.0
+>>> 5 % 2.0
+1.0
+>>> 2 ** 0
+1
+>>> 2 ** -1
+0.5
+>>> 0 ** 0
+1
+>>> 100 ** 0.5
+10.0
+
+=== python3 pizza_order.py ===
+How many pizzas? 5
+Price of one pizza? 12
+How many people? 4
+====================
+Pizza Night
+Subtotal: 60
+Tip: 12.0
+Total: 72.0
+Each pays: 18.0
+Whole pizzas each: 1
+Pizzas left over: 1
+====================
+
+=== python3 pizza_order.py ===
+How many pizzas? 7
+Price of one pizza? 10
+How many people? 3
+====================
+Pizza Night
+Subtotal: 70
+Tip: 14.0
+Total: 84.0
+Each pays: 28.0
+Whole pizzas each: 2
+Pizzas left over: 1
+====================
+
+=== python3 trace_and_repair_fixed.py ===
+Distance: 5050
+--
+7 1
+
+=== python3 trace_and_repair_original.py  (exit 1) ===
+Traceback (most recent call last):
+  File "trace_and_repair_original.py", line 6, in <module>
+    print(note + total)
+TypeError: can only concatenate str (not "int") to str

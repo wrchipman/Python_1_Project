@@ -1,0 +1,9 @@
+Python 3.10.12
+
+=== python3 order_log.py ===
+Logged tea.
+Not logged: Count must be 1 or more. Got: 0
+Not logged: invalid literal for int() with base 10: 'lots'
+
+=== orders.log afterward ===
+tea: 3

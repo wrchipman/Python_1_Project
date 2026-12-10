@@ -1,0 +1,53 @@
+Python 3.10.12
+
+=== REPL session: type_investigation.repl ===
+>>> type(42)
+<class 'int'>
+>>> type(42.0)
+<class 'float'>
+>>> type("42")
+<class 'str'>
+>>> type(True)
+<class 'bool'>
+>>> type(None)
+<class 'NoneType'>
+>>> type("None")
+<class 'str'>
+>>> type(0)
+<class 'int'>
+>>> type("")
+<class 'str'>
+>>> 4 * 2.5
+10.0
+>>> type(4 * 2.5)
+<class 'float'>
+>>> 4 * 3
+12
+>>> type(4 * 3)
+<class 'int'>
+>>> 0.1 + 0.2
+0.30000000000000004
+>>> type(0.1 + 0.2)
+<class 'float'>
+>>> 10 + 20
+30
+>>> type(10 + 20)
+<class 'int'>
+
+=== python3 nothing_practice.py ===
+crate_count: <class 'int'>
+donor_name: <class 'str'>
+monday_weight: <class 'NoneType'>
+sponsor_code: <class 'NoneType'>
+cash_donated: <class 'int'>
+
+=== python3 nothing_practice_failing_line.py  (exit 1) ===
+crate_count: <class 'int'>
+donor_name: <class 'str'>
+monday_weight: <class 'NoneType'>
+sponsor_code: <class 'NoneType'>
+cash_donated: <class 'int'>
+Traceback (most recent call last):
+  File "nothing_practice_failing_line.py", line 15, in <module>
+    total_weight = monday_weight + tuesday_weight
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'float'

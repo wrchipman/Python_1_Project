@@ -1,0 +1,17 @@
+Python 3.10.12
+
+=== REPL session: part1.repl ===
+>>> print("Hello")
+Hello
+>>> print("I like writing small programs.")
+I like writing small programs.
+>>> 10 + 5
+15
+>>> 10 - 3
+7
+>>> 10 * 4
+40
+
+=== python3 repl_vs_script.py ===
+Start
+End

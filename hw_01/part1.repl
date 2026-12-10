@@ -1,0 +1,5 @@
+print("Hello")
+print("I like writing small programs.")
+10 + 5
+10 - 3
+10 * 4

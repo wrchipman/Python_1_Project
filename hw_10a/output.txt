@@ -1,0 +1,58 @@
+Python 3.10.12
+
+=== REPL session: lists.repl ===
+>>> fruits = ["cherry", "apple", "elderberry", "banana", "date"]
+>>> fruits.append("fig")
+>>> print(fruits)
+['cherry', 'apple', 'elderberry', 'banana', 'date', 'fig']
+>>> fruits.insert(2, "avocado")
+>>> print(fruits)
+['cherry', 'apple', 'avocado', 'elderberry', 'banana', 'date', 'fig']
+>>> fruits.remove("banana")
+>>> print(fruits)
+['cherry', 'apple', 'avocado', 'elderberry', 'date', 'fig']
+>>> popped = fruits.pop()
+>>> print(popped, fruits)
+fig ['cherry', 'apple', 'avocado', 'elderberry', 'date']
+>>> fruits.sort()
+>>> print(fruits)
+['apple', 'avocado', 'cherry', 'date', 'elderberry']
+>>> print(sorted(fruits, reverse=True))
+['elderberry', 'date', 'cherry', 'avocado', 'apple']
+>>> print(fruits)
+['apple', 'avocado', 'cherry', 'date', 'elderberry']
+>>> fruits.reverse()
+>>> print(fruits)
+['elderberry', 'date', 'cherry', 'avocado', 'apple']
+
+=== python3 list_fixes.py ===
+[28, 35, 42, 51]
+[42, 35, 51, 28]
+['Ana', 'Ben', 'Cleo']
+['Cleo', 'Ana', 'Ben']
+
+=== python3 list_fixes_original.py ===
+None
+[28, 35, 42, 51]
+['Ana', 'Ben', 'Cleo']
+['Ana', 'Ben', 'Cleo']
+
+=== python3 readings.py ===
+First: 61
+Last: 59
+Second from end: 66
+Count: 6
+70 in temps: True
+75 not in temps: True
+After replacement: [61, 58, 63, 70, 66, 59]
+No readings missed.
+
+=== python3 readings_missed_2_4.py ===
+First: 61
+Last: 59
+Second from end: 66
+Count: 6
+70 in temps: True
+75 not in temps: True
+After replacement: [61, 58, 63, 70, 66, 59]
+4

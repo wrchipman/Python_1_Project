@@ -1,0 +1,8 @@
+Python 3.10.12
+
+=== python3 string_practice.py ===
+'  The  QUIET   hours!!  ' -> The Quiet Hours (3 words)
+'a   GOOD day.' -> A Good Day (3 words)
+'NORTH   star!' -> North Star (2 words)
+'  one  ' -> One (1 words)
+'...the END!!!' -> The End (2 words)

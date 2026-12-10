@@ -1,0 +1,10 @@
+print("Hello") -> Hello
+print("I like writing small programs.") -> I like writing small programs.
+10 + 5 -> 15
+10 - 3 -> 7
+10 * 4 -> 40
+
+Prediction for repl_vs_script.py: Start and End only.
+Result: Start, then End.
+
+The REPL shows the value of whatever I enter, and a script shows only what I tell it to print.

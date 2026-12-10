@@ -1,0 +1,10 @@
+A remote is a copy of my repository kept somewhere else.
+push sends my new commits to the remote.
+pull brings new commits from the remote into my copy.
+clone makes my first full copy of a remote repository.
+A branch is a named line of commits.
+.gitignore lists the files git should leave alone.
+README.md is the page that tells a visitor what the project is and how to run it.
+A portfolio project is finished work I can show someone.
+A commit records changes on my machine, and a push uploads those commits.
+I clone once to get a project I don't have, and I pull to update a copy I already have.

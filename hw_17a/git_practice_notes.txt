@@ -1,0 +1,8 @@
+git log --oneline
+0103167 Add chives to the garden notes
+1216f93 Add mint to the watering reminder
+0129e43 Add garden notes and watering reminder
+
+git status
+On branch main
+nothing to commit, working tree clean

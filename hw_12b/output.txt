@@ -1,0 +1,59 @@
+Python 3.10.12
+
+=== REPL session: trip.repl ===
+>>> trip = {"place": "Lisbon", "days": 4, "budget": {"food": 200, "hotel": 500}}
+>>> result = trip.update({"days": 5, "month": "May"})
+>>> print(trip)
+{'place': 'Lisbon', 'days': 5, 'budget': {'food': 200, 'hotel': 500}, 'month': 'May'}
+>>> print(result)
+None
+>>> trip.pop("month")
+'May'
+>>> print(trip)
+{'place': 'Lisbon', 'days': 5, 'budget': {'food': 200, 'hotel': 500}}
+>>> trip.pop("visa", "not needed")
+'not needed'
+>>> len(trip)
+3
+>>> trip["budget"]["food"]
+200
+>>> trip["budget"]["travel"] = 150
+>>> print(trip)
+{'place': 'Lisbon', 'days': 5, 'budget': {'food': 200, 'hotel': 500, 'travel': 150}}
+>>> for key, value in trip["budget"].items():
+...     print(f"{key}: {value}")
+... 
+food: 200
+hotel: 500
+travel: 150
+>>> costs = trip["budget"]
+>>> costs["hotel"] = 450
+>>> print(trip["budget"]["hotel"])
+450
+>>> # update() changes the dictionary in place and returns None.
+>>> # costs is a second name for the same inner dictionary, so trip changed too.
+
+=== python3 data_model.py ===
+Record 1
+name: Fern
+water_days: 7
+light: low
+room: bath
+
+Record 2
+name: Aloe
+water_days: 14
+light: high
+room: kitchen
+
+Record 3
+name: Pothos
+water_days: 10
+light: medium
+room: office
+
+
+=== python3 tally_fixes.py ===
+1
+0
+{'tea': 3, 'coffee': 5, 'milk': 2}

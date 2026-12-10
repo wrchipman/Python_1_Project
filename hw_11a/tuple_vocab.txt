@@ -1,0 +1,5 @@
+tuple: an ordered group of values that stays as it was made. Example: point = (3, 4)
+immutable: not open to change after creation. Example: size = (8, 10)
+packing: gathering values into a tuple with commas. Example: home = "Maple", 12
+single-element tuple: a one-item tuple, marked by its trailing comma. Example: only = ("a",)
+unpacking: handing each item of a tuple its own name. Example: x, y = (1, 2)

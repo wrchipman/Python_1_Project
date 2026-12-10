@@ -1,0 +1,8 @@
+My program calls print() once for each line of the receipt.
+An f-string let me drop the customer's name into the greeting.
+Adding the typed age to 1 raised a TypeError.
+The program waits at input() until I press Enter.
+A missing colon is a syntax mistake Python catches before running.
+One extra space of indentation stopped my script.
+Every line in a code block starts at the same depth.
+A SyntaxError on line 9 meant not even the first prompt appeared.

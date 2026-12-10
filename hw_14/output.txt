@@ -1,0 +1,7 @@
+Python 3.10.12
+
+=== python3 file_modes.py ===
+'first\nsecond\nthird\n'
+''
+'appended\n'
+'appended\n' 'appended'

@@ -1,0 +1,14 @@
+10 > 5 and 3 < 8
+10 > 5 and 3 > 8
+10 > 5 or 3 > 8
+not (10 > 5)
+True and not False
+False or not True
+age = 16
+has_card = True
+owes_fine = False
+has_card and owes_fine
+owes_fine or age >= 18
+age >= 13 and age <= 17
+age >= 13 and age <= 15
+not (has_card and owes_fine)

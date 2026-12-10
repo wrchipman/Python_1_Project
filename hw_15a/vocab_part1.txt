@@ -1,0 +1,7 @@
+exception: Python's signal that a line could not be carried out. int("x")
+try block: the code being attempted. try: age = int(text)
+except clause: what runs when a matching error happens. except ValueError: print("Digits only")
+exception type: which kind of error it is. KeyError for a missing dictionary key
+exception hierarchy: error types arranged as parents and children. FileNotFoundError is a kind of OSError
+except Exception as e: catches ordinary errors and names the error object. print(e)
+bare except: an except with no type, which hides bugs. except:

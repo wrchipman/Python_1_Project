@@ -1,0 +1,10 @@
+Sequential execution is why my greeting prints before my goodbye when the greeting is higher in the file.
+The statement print("Open") is the third thing my shop program does.
+The traceback pointed me at line 7, where the program stopped.
+I got a NameError when I printed total before creating it.
+The variable drink_name lets me change the drink in one place.
+The assignment size = "large" stores the text before anything prints it.
+After the reassignment size = "small", the next print shows small.
+The menu title is a string, so I put quotes around it.
+Python rejected class = "yoga" because class is a keyword.
+I renamed DrinkSize to drink_size so it follows snake_case.

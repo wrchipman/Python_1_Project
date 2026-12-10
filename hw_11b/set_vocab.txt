@@ -1,0 +1,5 @@
+set: a collection with no repeats and no fixed order. Example: tags = {"new", "sale"}
+hashable: safe to store in a set because it can't change. Example: seen = {(1, 2)}
+membership testing: asking whether a value is present. Example: found = "sale" in {"sale"}
+deduplication: dropping repeats. Example: unique = set([1, 1, 2])
+discard(): removes a value without complaining if it is missing. Example: {"a"}.discard("b")

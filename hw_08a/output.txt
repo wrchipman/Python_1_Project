@@ -1,0 +1,20 @@
+Python 3.10.12
+
+=== python3 print_or_return.py ===
+12
+None
+12
+17
+
+=== python3 receipt_helpers.py ===
+====================
+Cafe
+====================
+Tea: $3
+Scone: $4
+Juice: $5
+
+=== python3 returns_practice.py ===
+21.6
+75
+Tea: $10.8

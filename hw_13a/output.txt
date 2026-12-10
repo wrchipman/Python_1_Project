@@ -1,0 +1,35 @@
+Python 3.10.12
+
+=== REPL session: book.repl ===
+>>> book = {"title": "  THE long WINTER  ", "author": "mira holt", "pages": 312, "shelf": "fiction"}
+>>> book["title"].strip()
+'THE long WINTER'
+>>> book["title"].strip().lower()
+'the long winter'
+>>> book["author"].title()
+'Mira Holt'
+>>> book["shelf"].upper()
+'FICTION'
+>>> book["shelf"].replace("fiction", "non-fiction")
+'non-fiction'
+>>> book["author"].split()
+['mira', 'holt']
+>>> " ".join(book["title"].split())
+'THE long WINTER'
+>>> book["title"].strip()
+'THE long WINTER'
+>>> print(book["title"])
+  THE long WINTER  
+
+=== python3 guest_list.py ===
+['Ana Rios', 'Bo Chen']
+'Ana Rios, Bo Chen'
+[]
+''
+['Maya Lee', "Tom O'Neil"]
+"Maya Lee, Tom O'Neil"
+['Jo Ann Park']
+'Jo Ann Park'
+
+=== python3 string_exploration.py ===
+(no output)

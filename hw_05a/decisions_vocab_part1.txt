@@ -1,0 +1,20 @@
+conditional statement: runs code only when a condition holds.
+if statement: starts a conditional.
+    if rain:
+        print("Take an umbrella")
+else clause: runs when the condition is False.
+    if charged:
+        print("Ride")
+    else:
+        print("Charge it")
+elif clause: another test, tried only if earlier ones failed.
+    if temp > 85:
+        print("Hot")
+    elif temp > 60:
+        print("Mild")
+branch: one path through a conditional.
+nested conditional: a conditional inside another.
+    if is_member:
+        if has_coupon:
+            print("Two discounts")
+code smell: a sign that working code should be reorganized.

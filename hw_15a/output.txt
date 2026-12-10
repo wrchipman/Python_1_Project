@@ -1,0 +1,118 @@
+Python 3.10.12
+
+=== REPL session: exceptions.repl ===
+>>> int("n/a")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+ValueError: invalid literal for int() with base 10: 'n/a'
+>>> "a" + 1
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+TypeError: can only concatenate str (not "int") to str
+>>> [1, 2][5]
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+IndexError: list index out of range
+>>> {"a": 1}["b"]
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+KeyError: 'b'
+>>> open("no_such_file.txt")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'no_such_file.txt'
+>>> try:
+...     int("n/a")
+... except ValueError as e:
+...     print(f"Caught: {e}")
+... 
+Caught: invalid literal for int() with base 10: 'n/a'
+>>> try:
+...     "a" + 1
+... except TypeError as e:
+...     print(f"Caught: {e}")
+... 
+Caught: can only concatenate str (not "int") to str
+>>> try:
+...     [1, 2][5]
+... except IndexError as e:
+...     print(f"Caught: {e}")
+... 
+Caught: list index out of range
+>>> try:
+...     {"a": 1}["b"]
+... except KeyError as e:
+...     print(f"Caught: {e}")
+... 
+Caught: 'b'
+>>> try:
+...     open("no_such_file.txt")
+... except FileNotFoundError as e:
+...     print(f"Caught: {e}")
+... 
+Caught: [Errno 2] No such file or directory: 'no_such_file.txt'
+>>> try:
+...     "a" + 1
+... except ValueError:
+...     print("not reached")
+... 
+Traceback (most recent call last):
+  File "<console>", line 2, in <module>
+TypeError: can only concatenate str (not "int") to str
+>>> try:
+...     int("n/a")
+... except TypeError:
+...     print("not reached")
+... 
+Traceback (most recent call last):
+  File "<console>", line 2, in <module>
+ValueError: invalid literal for int() with base 10: 'n/a'
+
+=== python3 handler1_original.py ===
+The menu can't be opened.
+
+=== python3 handler2_original.py ===
+How many cups? 3
+Please type a whole number.
+
+=== python3 handler2_original.py ===
+How many cups? lots
+Please type a whole number.
+
+=== python3 handler3_original.py  (exit 1) ===
+How many cups? lots
+That's not a whole number.
+Traceback (most recent call last):
+  File "handler3_original.py", line 5, in <module>
+    print(f"Brewing {cups} cups.")
+NameError: name 'cups' is not defined
+
+=== python3 handler4_original.py ===
+How many people? 4
+6 cookies each.
+
+=== python3 handler4_original.py  (exit 1) ===
+How many people? 0
+Traceback (most recent call last):
+  File "handler4_original.py", line 3, in <module>
+    each = 24 // people
+ZeroDivisionError: integer division or modulo by zero
+
+=== python3 handler_fixes.py ===
+No menu yet. Starting a new one.
+How many cups? 3
+That's 12 dollars.
+How many cups? 3
+Brewing 3 cups.
+How many people? 4
+6 cookies each.
+
+=== python3 handler_fixes.py ===
+No menu yet. Starting a new one.
+How many cups? lots
+Please type a whole number.
+How many cups? lots
+That's not a whole number.
+Brewing 0 cups.
+How many people? 0
+You need at least one person.

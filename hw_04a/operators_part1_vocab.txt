@@ -1,0 +1,16 @@
+operator: a symbol that does something to values. 9 - 4
+operand: a value the operator works on. the 9 in 9 - 4
+expression: code that produces a value. price * 3
+arithmetic operators: the math symbols. 8 / 2
+floor division: division rounded down. 7 // 2
+modulo: the remainder after division. 17 % 4
+exponentiation: raising to a power. 3 ** 4
+round(): rounds to a number of places. round(2.718, 2)
+augmented assignment: update a variable in place. score -= 1
+string concatenation: joining strings. "sun" + "set"
+string repetition: repeating a string. "na" * 4
+
+Checked in the REPL (three least sure):
+floor division: 7 // 2 gave 3
+modulo: 17 % 4 gave 1
+augmented assignment: score = 5, then score -= 1, left score at 4

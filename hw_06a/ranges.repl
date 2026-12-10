@@ -1,0 +1,8 @@
+list(range(8))
+list(range(3, 9))
+list(range(4, 4))
+list(range(2, 20, 6))
+list(range(9, 0, -4))
+list(range(1, 5, -1))
+list(range(5, 21, 5))
+list(range(20, 4, -5))

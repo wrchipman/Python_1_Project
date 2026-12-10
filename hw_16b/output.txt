@@ -1,0 +1,37 @@
+Python 3.10.12
+
+=== REPL session: stdlib.repl ===
+>>> import random
+>>> [random.randint(1000, 9999) for _ in range(10)]
+[7678, 9068, 5844, 7045, 6875, 8979, 5929, 9212, 6697, 6547]
+>>> random.seed(42)
+>>> first = [random.randint(1000, 9999) for _ in range(10)]
+>>> random.seed(42)
+>>> second = [random.randint(1000, 9999) for _ in range(10)]
+>>> first
+[2824, 1409, 5506, 5012, 4657, 3286, 2679, 9935, 2424, 7912]
+>>> first == second
+True
+>>> sorted(set(random.randint(1, 3) for _ in range(30)))
+[1, 2, 3]
+>>> import math
+>>> math.ceil(7 / 3), math.floor(7 / 3), round(7 / 3)
+(3, 2, 2)
+>>> round(2.5), round(3.5), math.ceil(2.5)
+(2, 4, 3)
+>>> import os
+>>> os.getcwd()
+'<hw_16b>'
+>>> os.path.join("reports", "sales.csv")
+'reports/sales.csv'
+>>> path = os.path.join("reports", "2026", "sales.csv")
+>>> path
+'reports/2026/sales.csv'
+>>> os.path.join("reports", "/tmp")
+'/tmp'
+>>> os.path.dirname(path)
+'reports/2026'
+>>> os.path.basename(path)
+'sales.csv'
+>>> os.path.exists(path)
+False

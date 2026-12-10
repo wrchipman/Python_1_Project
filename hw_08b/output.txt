@@ -1,0 +1,28 @@
+Python 3.10.12
+
+=== python3 scope_name_error_broken.py  (exit 1) ===
+Traceback (most recent call last):
+  File "scope_name_error_broken.py", line 6, in <module>
+    print(leftover)
+NameError: name 'leftover' is not defined
+
+=== python3 scope_test.py ===
+3
+1
+
+=== python3 scope_unbound_broken.py  (exit 1) ===
+Traceback (most recent call last):
+  File "scope_unbound_broken.py", line 8, in <module>
+    add_visit()
+  File "scope_unbound_broken.py", line 5, in add_visit
+    visits = visits + 1
+UnboundLocalError: local variable 'visits' referenced before assignment
+
+=== python3 utilities.py ===
+====================
+-----
+============
+   SCORES   
+============
+90 min (1.5 hrs)
+45 min (0.8 hrs)

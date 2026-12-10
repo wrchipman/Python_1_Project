@@ -1,0 +1,10 @@
+book = {"title": "  THE long WINTER  ", "author": "mira holt", "pages": 312, "shelf": "fiction"}
+book["title"].strip()
+book["title"].strip().lower()
+book["author"].title()
+book["shelf"].upper()
+book["shelf"].replace("fiction", "non-fiction")
+book["author"].split()
+" ".join(book["title"].split())
+book["title"].strip()
+print(book["title"])

@@ -1,0 +1,8 @@
+1. Prediction: length stays 3. Actual: 3.
+2. Prediction: length becomes 4. Actual: 4.
+3. Prediction: nothing happens. Actual: nothing happened.
+4. Prediction: an error. Actual: KeyError.
+5. Prediction: dict, then set. Actual: dict, then set.
+6. Prediction: the list fails and the tuple works. Actual: TypeError for the list, and the tuple was added.
+7. Prediction: an error. Actual: TypeError.
+8. Prediction: [1, 2, 3]. Actual: [1, 2, 3].

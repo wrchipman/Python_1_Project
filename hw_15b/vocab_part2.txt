@@ -1,0 +1,5 @@
+else clause (try): runs only if the try block had no error. else: save(data)
+finally clause: runs on the way out, error or not. finally: file.close()
+raise: signals an error from your own code. raise ValueError("Age must be positive")
+csv.Error: the csv module's error for content it can't parse. except csv.Error:
+graceful degradation: say what failed and keep going. A program that can't save warns you and stays open.

@@ -1,0 +1,8 @@
+guard clause: a check that catches a bad case before the real work.
+    if seats < 1:
+        print("Error: Book at least one seat.")
+input validation: checking a value before using it.
+    if month < 1 or month > 12:
+        print("Error: Month must be 1 to 12.")
+truthy: counts as True in a condition. 5, "no", [0]
+falsy: counts as False in a condition. 0, "", None

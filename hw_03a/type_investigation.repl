@@ -1,0 +1,16 @@
+type(42)
+type(42.0)
+type("42")
+type(True)
+type(None)
+type("None")
+type(0)
+type("")
+4 * 2.5
+type(4 * 2.5)
+4 * 3
+type(4 * 3)
+0.1 + 0.2
+type(0.1 + 0.2)
+10 + 20
+type(10 + 20)

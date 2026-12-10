@@ -1,0 +1,40 @@
+int("n/a")
+"a" + 1
+[1, 2][5]
+{"a": 1}["b"]
+open("no_such_file.txt")
+try:
+    int("n/a")
+except ValueError as e:
+    print(f"Caught: {e}")
+
+try:
+    "a" + 1
+except TypeError as e:
+    print(f"Caught: {e}")
+
+try:
+    [1, 2][5]
+except IndexError as e:
+    print(f"Caught: {e}")
+
+try:
+    {"a": 1}["b"]
+except KeyError as e:
+    print(f"Caught: {e}")
+
+try:
+    open("no_such_file.txt")
+except FileNotFoundError as e:
+    print(f"Caught: {e}")
+
+try:
+    "a" + 1
+except ValueError:
+    print("not reached")
+
+try:
+    int("n/a")
+except TypeError:
+    print("not reached")
+

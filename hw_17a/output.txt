@@ -1,0 +1,77 @@
+Python 3.10.12
+
+=== sh git_practice.sh (git version 2.34.1, throwaway HOME) ===
++ git config --global user.name Your Name
++ git config --global user.email you@example.com
++ git config --global init.defaultBranch main
++ mkdir garden_log
++ cd garden_log
++ printf Basil on the windowsill\nTomatoes by the fence\nMint in its own pot\n
++ printf print("Water the basil")\nprint("Water the tomatoes")\n
++ git init
+Initialized empty Git repository in <scratch>/garden_log/.git/
++ git add garden.txt watering.py
++ git commit -m Add garden notes and watering reminder
+[main (root-commit) 0129e43] Add garden notes and watering reminder
+ 2 files changed, 5 insertions(+)
+ create mode 100644 garden.txt
+ create mode 100644 watering.py
++ echo Chives near the door
++ echo print("Water the mint")
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   garden.txt
+	modified:   watering.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git diff
+diff --git a/garden.txt b/garden.txt
+index 07a8f18..2de9b9c 100644
+--- a/garden.txt
++++ b/garden.txt
+@@ -1,3 +1,4 @@
+ Basil on the windowsill
+ Tomatoes by the fence
+ Mint in its own pot
++Chives near the door
+diff --git a/watering.py b/watering.py
+index 0744227..896dfb4 100644
+--- a/watering.py
++++ b/watering.py
+@@ -1,2 +1,3 @@
+ print("Water the basil")
+ print("Water the tomatoes")
++print("Water the mint")
++ git add watering.py
++ git commit -m Add mint to the watering reminder
+[main 1216f93] Add mint to the watering reminder
+ 1 file changed, 1 insertion(+)
++ git add garden.txt
++ git commit -m Add chives to the garden notes
+[main 0103167] Add chives to the garden notes
+ 1 file changed, 1 insertion(+)
++ sed -i 2d watering.py
++ git diff
+diff --git a/watering.py b/watering.py
+index 896dfb4..6187dd5 100644
+--- a/watering.py
++++ b/watering.py
+@@ -1,3 +1,2 @@
+ print("Water the basil")
+-print("Water the tomatoes")
+ print("Water the mint")
++ git restore watering.py
++ cat watering.py
+print("Water the basil")
+print("Water the tomatoes")
+print("Water the mint")
++ git log --oneline
+0103167 Add chives to the garden notes
+1216f93 Add mint to the watering reminder
+0129e43 Add garden notes and watering reminder
++ git status
+On branch main
+nothing to commit, working tree clean

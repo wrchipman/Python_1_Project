@@ -1,0 +1,6 @@
+index: an item's position, counted from 0. letters[0]
+negative index: a position counted from the end. letters[-1]
+mutable: can be changed after creation. letters[0] = "z"
+alias: a second name for the same list. same = letters
+copy: a separate list with the same items. other = letters.copy()
+pop() vs remove(): pop takes a position and returns the item, remove takes a value and returns nothing. letters.pop(0); letters.remove("b")

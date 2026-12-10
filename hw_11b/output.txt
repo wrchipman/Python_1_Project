@@ -1,0 +1,30 @@
+Python 3.10.12
+
+=== REPL session: sets.repl ===
+>>> guests = {"Ana", "Ben", "Cy"}
+>>> guests.add("Ben")
+>>> len(guests)
+3
+>>> guests.add("ben")
+>>> len(guests)
+4
+>>> guests.discard("Dee")
+>>> guests.remove("Dee")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+KeyError: 'Dee'
+>>> type({})
+<class 'dict'>
+>>> type(set())
+<class 'set'>
+>>> guests.add(["Eli", "Fay"])
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+TypeError: unhashable type: 'list'
+>>> guests.add(("Eli", "Fay"))
+>>> guests[0]
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+TypeError: 'set' object is not subscriptable
+>>> sorted(set([3, 1, 3, 2, 1]))
+[1, 2, 3]

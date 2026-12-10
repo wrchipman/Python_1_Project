@@ -1,0 +1,62 @@
+Python 3.10.12
+
+=== REPL session: truthy.repl ===
+>>> bool(0)
+False
+>>> bool(0.0)
+False
+>>> bool(None)
+False
+>>> bool(False)
+False
+>>> bool("")
+False
+>>> bool(" ")
+True
+>>> bool("0")
+True
+>>> bool("False")
+True
+>>> bool(-1)
+True
+>>> bool("None")
+True
+>>> bool([])
+False
+
+=== python3 bug1_fixed.py ===
+Error: Tickets must be between 1 and 6.
+
+=== python3 bug1_original.py ===
+Order confirmed: 9 tickets.
+
+=== python3 bug2_fixed.py ===
+Error: Holder name cannot be empty.
+
+=== python3 bug2_original.py ===
+Error: Holder name cannot be empty.
+Checked out 3 books for .
+
+=== python3 bug3_fixed.py ===
+Size M accepted.
+
+=== python3 bug3_original.py ===
+Error: Size must be S, M, or L.
+
+=== python3 bug4_fixed.py ===
+Score: 0
+
+=== python3 bug4_original.py ===
+No score recorded.
+
+=== bug1_fixed.py with tickets = 6 ===
+Order confirmed: 6 tickets.
+
+=== bug2_fixed.py with holder = "Ana" ===
+Checked out 3 books for Ana.
+
+=== bug3_fixed.py with size = "XL" ===
+Error: Size must be S, M, or L.
+
+=== bug4_fixed.py with score = None ===
+No score recorded.

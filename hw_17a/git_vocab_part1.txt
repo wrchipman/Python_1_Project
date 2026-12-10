@@ -1,0 +1,10 @@
+git is a tool on my computer that records a project's history.
+Version control means I can see what changed and go back.
+A repository is my project folder plus that recorded history.
+The working directory holds the files as I am editing them now.
+The staging area is where I line up changes for the next commit.
+A commit saves what I staged, with a message explaining it.
+A snapshot is how all the tracked files looked at one commit.
+A diff shows which lines were added or removed.
+git runs on my machine, while GitHub is a website that hosts copies of repositories.
+A saved edit that I have not added sits in the working directory, and git status calls it not staged for commit.

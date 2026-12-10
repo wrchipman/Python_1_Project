@@ -1,0 +1,17 @@
+profile = {"name": "Sam", "field": "networking", "years": 4, "tools": ["Wireshark", "Git", "VS Code"]}
+profile.get("field")
+profile.get("email", "not given")
+len(profile)
+profile["city"] = "Denver"
+print(profile)
+len(profile)
+profile["years"] += 1
+print(profile)
+"email" in profile
+"city" in profile
+for key, value in profile.items():
+    print(f"{key}: {value}")
+
+profile.keys()
+profile.values()
+list(profile.keys())

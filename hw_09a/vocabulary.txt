@@ -1,0 +1,13 @@
+multiple return values: a function sending back more than one thing.
+tuple packing: commas grouping values into one tuple.
+    pair = 3, 4
+    print(pair)  # (3, 4)
+tuple unpacking: one tuple split into several names.
+    width, height = (3, 4)
+    print(height)  # 4
+tuple: an ordered group that can't be changed.
+composite function: a function that mostly calls others.
+    def report(n): return str(abs(n))
+    print(report(-2))  # 2
+function composition: building behavior by combining small functions.
+DRY principle: each rule lives in one place.

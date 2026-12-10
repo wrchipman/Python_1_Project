@@ -1,0 +1,42 @@
+Python 3.10.12
+
+=== python3 name_errors.py ===
+Spoke and Chain
+road bike
+Rosa
+Spoke and Chain Cyclery
+road bike
+
+=== python3 name_errors_break1.py  (exit 1) ===
+Traceback (most recent call last):
+  File "name_errors_break1.py", line 2, in <module>
+    print(featured_bike)
+NameError: name 'featured_bike' is not defined
+
+=== python3 name_errors_break2.py  (exit 1) ===
+Spoke and Chain
+Traceback (most recent call last):
+  File "name_errors_break2.py", line 5, in <module>
+    print(Featured_bike)
+NameError: name 'Featured_bike' is not defined. Did you mean: 'featured_bike'?
+
+=== python3 name_errors_break3.py ===
+Spoke and Chain
+Spoke and Chain
+
+=== python3 names_and_comments.py ===
+Spoke and Chain
+road bike
+Rosa
+Spoke and Chain Cyclery
+road bike
+
+=== python3 trace_practice.py  (exit 1) ===
+mocha
+chai
+swim
+Opening up
+Traceback (most recent call last):
+  File "trace_practice.py", line 21, in <module>
+    print(cuont)
+NameError: name 'cuont' is not defined. Did you mean: 'count'?

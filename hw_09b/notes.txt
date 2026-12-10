@@ -1,0 +1,7 @@
+Single Responsibility: a function should have one job.
+    def to_cm(inches): return inches * 2.54
+    print(to_cm(2))  # 5.08
+Pure Function: same input, same output, and nothing else happens.
+    def double(n): return n * 2
+    print(double(4))  # 8
+Together: the asking and printing go in the main program, and the calculating goes in pure functions that each do one job.

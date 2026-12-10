@@ -1,0 +1,11 @@
+import datetime
+datetime.datetime.now()
+from datetime import datetime
+datetime.now()
+datetime.datetime.now()
+stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+type(datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S"))
+datetime.strptime(stamp, "%d/%m/%Y")
+gap = datetime(2026, 3, 10, 6, 45) - datetime(2026, 3, 8, 22, 15)
+gap.days, gap.seconds, gap.total_seconds()
+(datetime(2026, 3, 8, 22, 15) - datetime(2026, 3, 10, 6, 45)).days

@@ -1,0 +1,6 @@
+dynamic typing: the value has the type, not the name. x = 5 then x = "five"
+type conversion: making a new value of another type. int("7")
+int(): builds a whole number and drops any decimal part. int(9.8)
+float(): builds a decimal number. float("2")
+str(): builds the text form of a value. str(19)
+ValueError: right type, wrong content. int("ten") raises ValueError, while "ten" + 1 raises TypeError because the types don't go together.

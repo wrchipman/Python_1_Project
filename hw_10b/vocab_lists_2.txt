@@ -1,0 +1,4 @@
+slice: a new list cut from part of another. middle = nums[1:3]
+enumerate: hands you a position and an item together. list(enumerate(["a", "b"], start=1))
+record: values that belong together, kept as one item. books = [("Dune", 1965)]
+looping over a copy: walking a duplicate so you can safely change the original. for n in nums.copy(): nums.remove(n)

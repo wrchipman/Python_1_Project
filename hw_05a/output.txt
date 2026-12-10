@@ -1,0 +1,114 @@
+Python 3.10.12
+
+=== python3 bug1_fixed.py ===
+gold
+
+=== python3 bug1_original.py ===
+bronze
+
+=== python3 bug2_fixed.py ===
+6
+
+=== python3 bug2_original.py ===
+2
+
+=== python3 bug3_fixed.py ===
+F
+
+=== python3 bug3_original.py  (exit 1) ===
+Traceback (most recent call last):
+  File "bug3_original.py", line 9, in <module>
+    print(letter)
+NameError: name 'letter' is not defined
+
+=== python3 bug4_fixed.py ===
+Tickets are at the front desk.
+
+=== python3 bug4_original.py ===
+This one is rated R. See the desk for a refund.
+
+=== python3 order_summary.py ===
+Customer name: Ana
+Number of items: 3
+Order total: 42
+Customer: Ana
+Items: 3
+Total: $42
+
+=== python3 order_summary.py ===
+Customer name: Ben
+Number of items: 12
+Order total: 150
+*** FREE SHIPPING ***
+Customer: Ben
+Items: 12
+Total: $150
+Note: Large order, double-check the packing slip.
+
+=== python3 order_summary.py ===
+Customer name: 
+Number of items: 3
+Order total: 42
+Warning: No customer name provided.
+
+=== python3 order_summary.py ===
+Customer name: Cara
+Number of items: 10
+Order total: 100
+Customer: Cara
+Items: 10
+Total: $100
+
+=== python3 ride_check.py ===
+Rider name: Mia
+Height in inches: 60
+Adult with you? (y/n): n
+
+Rider: Mia
+Pass: FULL
+Note: You can ride any coaster.
+
+=== python3 ride_check.py ===
+Rider name: Leo
+Height in inches: 45
+Adult with you? (y/n): n
+
+Rider: Leo
+Pass: WAIT
+Note: Find an adult to ride with.
+
+=== python3 ride_check.py ===
+Rider name: Sam
+Height in inches: 38
+Adult with you? (y/n): y
+
+Rider: Sam
+Pass: TOO SHORT
+Note: Come back when you're taller.
+
+=== python3 ride_check.py ===
+Rider name: 
+Height in inches: 50
+Adult with you? (y/n): y
+
+Rider: 
+Pass: NO NAME
+Note: A name is required.
+
+=== bug1_fixed.py with points = 500 ===
+silver
+
+=== bug2_fixed.py with minutes_late = 30 ===
+6
+
+=== bug2_fixed.py with minutes_late = 10 ===
+2
+
+=== bug3_fixed.py with score = 70 ===
+C
+
+=== bug4_fixed.py with has_ticket = True, age = 17 ===
+Enjoy the movie.
+
+=== bug4_fixed.py with has_ticket = True, age = 16 ===
+This one is rated R. See the desk for a refund.
