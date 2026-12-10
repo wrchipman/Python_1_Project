@@ -9,7 +9,7 @@ def get_valid_task_name():
        Return: String
     """
     while True:
-        name = input("Task name: ")
+        name = input("Task name: ").strip()
         if name:
             return name
         print("  Error: Task name cannot be empty. Try again.")
